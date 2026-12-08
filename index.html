@@ -229,25 +229,42 @@
       }
 
       .genre-tab {
-        border: 1px solid var(--line);
+        appearance: none;
+        -webkit-appearance: none;
+        forced-color-adjust: none;
+
+        background-color: #171e2b !important;
+        color: #9aa6ba !important;
+
+        border: 1px solid #2a3445;
         border-radius: 12px;
-        background: var(--panel);
-        color: var(--muted);
+
         padding: 10px 16px;
         font-size: 13px;
         font-weight: 650;
         cursor: pointer;
+
+        transition:
+          background-color .2s ease,
+          border-color .2s ease,
+          color .2s ease;
       }
 
       .genre-tab.active {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: white;
+        background-color: #9b8cff !important;
+        border-color: #9b8cff !important;
+        color: #ffffff !important;
       }
 
       .genre-tab:hover {
-        border-color: var(--accent);
+        border-color: #9b8cff;
       }
+
+      .genre-tab:focus-visible {
+        outline: 2px solid #9b8cff;
+        outline-offset: 3px;
+      }
+
     }
   </style>
 </head>
