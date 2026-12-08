@@ -1,20 +1,866 @@
 {
-  "channels": {
-    "kpop": {
-      "updated_at": null,
-      "songs": []
-    },
-    "jpop": {
-      "updated_at": null,
-      "songs": []
-    },
-    "pop": {
-      "updated_at": null,
-      "songs": []
-    },
-    "hiphop": {
-      "updated_at": null,
-      "songs": []
+    "channels": {
+        "kpop": {
+            "updated_at": "2026-07-30 00:52",
+            "songs": [
+                {
+                    "number": 43291,
+                    "title": "가짜아이돌",
+                    "artist": "QWER",
+                    "group": "ㄱ",
+                    "marks": []
+                },
+                {
+                    "number": 89884,
+                    "title": "개화 (Flowering)",
+                    "artist": "LUCY",
+                    "group": "ㄱ",
+                    "marks": []
+                },
+                {
+                    "number": 86434,
+                    "title": "고민중독",
+                    "artist": "QWER",
+                    "group": "ㄱ",
+                    "marks": []
+                },
+                {
+                    "number": 77457,
+                    "title": "고백",
+                    "artist": "장범준",
+                    "group": "ㄱ",
+                    "marks": []
+                },
+                {
+                    "number": 10821,
+                    "title": "고백",
+                    "artist": "델리스파이스",
+                    "group": "ㄱ",
+                    "marks": []
+                },
+                {
+                    "number": 82458,
+                    "title": "그때로돌아가",
+                    "artist": "로이킴",
+                    "group": "ㄱ",
+                    "marks": []
+                },
+                {
+                    "number": 97339,
+                    "title": "그때헤어지면돼",
+                    "artist": "로이킴",
+                    "group": "ㄱ",
+                    "marks": []
+                },
+                {
+                    "number": 85627,
+                    "title": "끝났다는것은다시시작된다는것을(산나비OST)",
+                    "artist": "Warak(Feat.강아윤)",
+                    "group": "ㄱ",
+                    "marks": []
+                },
+                {
+                    "number": 35227,
+                    "title": "꽃송이가",
+                    "artist": "버스커버스커",
+                    "group": "ㄱ",
+                    "marks": [
+                        "😉"
+                    ]
+                },
+                {
+                    "number": 45475,
+                    "title": "겨울을걷는다",
+                    "artist": "윤딴딴",
+                    "group": "ㄱ",
+                    "marks": [
+                        "😉"
+                    ]
+                },
+                {
+                    "number": 85896,
+                    "title": "나는아픈건딱질색이니까",
+                    "artist": "(여자)아이들",
+                    "group": "ㄴ",
+                    "marks": []
+                },
+                {
+                    "number": 43329,
+                    "title": "내게사랑이뭐냐고물어본다면",
+                    "artist": "로이킴",
+                    "group": "ㄴ",
+                    "marks": []
+                },
+                {
+                    "number": 43466,
+                    "title": "내이름맑음",
+                    "artist": "QWER",
+                    "group": "ㄴ",
+                    "marks": []
+                },
+                {
+                    "number": 43817,
+                    "title": "DRIP",
+                    "artist": "BABYMONSTER",
+                    "group": "ㄷ",
+                    "marks": []
+                },
+                {
+                    "number": 37023,
+                    "title": "Love Love Love",
+                    "artist": "로이킴",
+                    "group": "ㄹ",
+                    "marks": []
+                },
+                {
+                    "number": 87490,
+                    "title": "Ruler Of My Heart(비비노스-에이스테OST)",
+                    "artist": "BL8M,Rubyeye",
+                    "group": "ㄹ",
+                    "marks": []
+                },
+                {
+                    "number": 81598,
+                    "title": "무지개",
+                    "artist": "임영웅",
+                    "group": "ㅁ",
+                    "marks": []
+                },
+                {
+                    "number": 45751,
+                    "title": "북두칠성",
+                    "artist": "로이킴",
+                    "group": "ㅂ",
+                    "marks": []
+                },
+                {
+                    "number": 44352,
+                    "title": "...사랑했잖아...(2024)",
+                    "artist": "고경표",
+                    "group": "ㅅ",
+                    "marks": []
+                },
+                {
+                    "number": 89517,
+                    "title": "살아가는거야",
+                    "artist": "로이킴",
+                    "group": "ㅅ",
+                    "marks": []
+                },
+                {
+                    "number": 80846,
+                    "title": "서랍(그해우리는OST)",
+                    "artist": "10cm",
+                    "group": "ㅅ",
+                    "marks": []
+                },
+                {
+                    "number": 37567,
+                    "title": "서울이곳은",
+                    "artist": "로이킴",
+                    "group": "ㅅ",
+                    "marks": []
+                },
+                {
+                    "number": 86510,
+                    "title": "소나기(선재업고튀어OST)",
+                    "artist": "이클립스",
+                    "group": "ㅅ",
+                    "marks": []
+                },
+                {
+                    "number": 45676,
+                    "title": "소녀(응답하라1988 OST)",
+                    "artist": "오혁",
+                    "group": "ㅅ",
+                    "marks": []
+                },
+                {
+                    "number": 76354,
+                    "title": "실버판테온",
+                    "artist": "장범준",
+                    "group": "ㅅ",
+                    "marks": []
+                },
+                {
+                    "number": 35192,
+                    "title": "여수밤바다",
+                    "artist": "버스커버스커",
+                    "group": "ㅇ",
+                    "marks": []
+                },
+                {
+                    "number": 98522,
+                    "title": "우리그만하자",
+                    "artist": "로이킴",
+                    "group": "ㅇ",
+                    "marks": []
+                },
+                {
+                    "number": 49081,
+                    "title": "있는모습그대로",
+                    "artist": "로이킴",
+                    "group": "ㅇ",
+                    "marks": []
+                },
+                {
+                    "number": 84073,
+                    "title": "잘지내자우리",
+                    "artist": "로이킴",
+                    "group": "ㅈ",
+                    "marks": []
+                },
+                {
+                    "number": 35511,
+                    "title": "정말로사랑한다면",
+                    "artist": "버스커버스커",
+                    "group": "ㅈ",
+                    "marks": []
+                },
+                {
+                    "number": 87519,
+                    "title": "지금부터",
+                    "artist": "Hebi",
+                    "group": "ㅈ",
+                    "marks": []
+                },
+                {
+                    "number": 37452,
+                    "title": "처음엔사랑이란게",
+                    "artist": "버스커버스커",
+                    "group": "ㅊ",
+                    "marks": []
+                },
+                {
+                    "number": 86059,
+                    "title": "천상연(웹툰'선녀외전' X 이창섭)",
+                    "artist": "이창섭",
+                    "group": "ㅊ",
+                    "marks": []
+                },
+                {
+                    "number": 76954,
+                    "title": "추적이는여름비가되어",
+                    "artist": "장범준",
+                    "group": "ㅊ",
+                    "marks": []
+                },
+                {
+                    "number": 75384,
+                    "title": "취기를빌려(취향저격그녀 X 산들)",
+                    "artist": "산들",
+                    "group": "ㅊ",
+                    "marks": []
+                },
+                {
+                    "number": 76874,
+                    "title": "파도",
+                    "artist": "폴킴",
+                    "group": "ㅍ",
+                    "marks": []
+                },
+                {
+                    "number": 91507,
+                    "title": "포장마차",
+                    "artist": "황인욱",
+                    "group": "ㅍ",
+                    "marks": []
+                },
+                {
+                    "number": 39399,
+                    "title": "피노키오",
+                    "artist": "로이킴",
+                    "group": "ㅍ",
+                    "marks": []
+                },
+                {
+                    "number": 85163,
+                    "title": "피차일반(彼此一般)",
+                    "artist": "음율",
+                    "group": "ㅍ",
+                    "marks": []
+                },
+                {
+                    "number": 81776,
+                    "title": "해요",
+                    "artist": "#안녕",
+                    "group": "ㅎ",
+                    "marks": []
+                },
+                {
+                    "number": 86291,
+                    "title": "HAPPY",
+                    "artist": "데이식스",
+                    "group": "ㅎ",
+                    "marks": []
+                },
+                {
+                    "number": 84695,
+                    "title": "Hello Mr. My Yesterday(명탐정코난OST)",
+                    "artist": "애쉬그레이",
+                    "group": "ㅎ",
+                    "marks": []
+                },
+                {
+                    "number": 49522,
+                    "title": "홍연",
+                    "artist": "안예은",
+                    "group": "ㅎ",
+                    "marks": []
+                },
+                {
+                    "number": 33231,
+                    "title": "오늘밤은 어둠이 무서워요",
+                    "artist": "10CM",
+                    "group": "ㅇ",
+                    "marks": []
+                },
+                {
+                    "number": 32985,
+                    "title": "아메리카노",
+                    "artist": "10CM",
+                    "group": "ㅇ",
+                    "marks": []
+                },
+                {
+                    "number": 33627,
+                    "title": "그게 아니고",
+                    "artist": "10CM",
+                    "group": "ㄱ",
+                    "marks": []
+                },
+                {
+                    "number": 34297,
+                    "title": "안아줘요",
+                    "artist": "10CM",
+                    "group": "ㅇ",
+                    "marks": [
+                        "😉"
+                    ]
+                },
+                {
+                    "number": 35947,
+                    "title": "Fine Thank You And You?",
+                    "artist": "10CM",
+                    "group": "ㅍ",
+                    "marks": []
+                },
+                {
+                    "number": 39338,
+                    "title": "쓰담쓰담",
+                    "artist": "10CM",
+                    "group": "ㅅ",
+                    "marks": [
+                        "😉"
+                    ]
+                },
+                {
+                    "number": 39572,
+                    "title": "아프리카 청춘이다",
+                    "artist": "10CM",
+                    "group": "ㅇ",
+                    "marks": [
+                        "😉"
+                    ]
+                },
+                {
+                    "number": 45468,
+                    "title": "비밀연애",
+                    "artist": "10CM",
+                    "group": "ㅂ",
+                    "marks": []
+                },
+                {
+                    "number": 39452,
+                    "title": "짝사랑",
+                    "artist": "10CM",
+                    "group": "ㅈ",
+                    "marks": []
+                },
+                {
+                    "number": 24059,
+                    "title": "Island",
+                    "artist": "10CM",
+                    "group": "ㅇ",
+                    "marks": []
+                },
+                {
+                    "number": 98372,
+                    "title": "매트리스",
+                    "artist": "10CM",
+                    "group": "ㅁ",
+                    "marks": []
+                },
+                {
+                    "number": 91823,
+                    "title": "방에 모기가 있어 (Do You Think Of Me?)",
+                    "artist": "10CM",
+                    "group": "ㅂ",
+                    "marks": []
+                },
+                {
+                    "number": 75681,
+                    "title": "Tight",
+                    "artist": "10CM",
+                    "group": "ㅌ",
+                    "marks": []
+                },
+                {
+                    "number": 52157,
+                    "title": "REDRED",
+                    "artist": "CORTIS(코르티스)",
+                    "group": "ㄹ",
+                    "marks": [
+                        "😉"
+                    ]
+                },
+                {
+                    "number": 38317,
+                    "title": "Give Love",
+                    "artist": "AKMU(악뮤)",
+                    "group": "ㄱ",
+                    "marks": [
+                        "😉"
+                    ]
+                }
+            ]
+        },
+        "jpop": {
+            "updated_at": "2026-08-01 15:53",
+            "songs": [
+                {
+                    "number": 68953,
+                    "title": "개다",
+                    "artist": "요루시카",
+                    "group": "ㄱ"
+                },
+                {
+                    "number": 68061,
+                    "title": "그저 네게 맑아라",
+                    "artist": "요루시카",
+                    "group": "ㄱ"
+                },
+                {
+                    "number": 68582,
+                    "title": "그저 목소리 하나",
+                    "artist": "로쿠데나시",
+                    "group": "ㄱ"
+                },
+                {
+                    "number": 68049,
+                    "title": "그래서 나는 음악을 그만두었다",
+                    "artist": "요루시카",
+                    "group": "ㄱ"
+                },
+                {
+                    "number": 68500,
+                    "title": "굿바이 선언",
+                    "artist": "Chinozo(Feat.Flower)",
+                    "group": "ㄱ"
+                },
+                {
+                    "number": 68872,
+                    "title": "Good bye bye",
+                    "artist": "토미오카 아이",
+                    "group": "ㄱ"
+                },
+                {
+                    "number": 27984,
+                    "title": "내일의 밤하늘 초계반",
+                    "artist": "Orangestar(Feat.IA)",
+                    "group": "ㄴ"
+                },
+                {
+                    "number": 68390,
+                    "title": "군청",
+                    "artist": "YOASOBI",
+                    "group": "ㄱ"
+                },
+                {
+                    "number": 68333,
+                    "title": "드라이 플라워",
+                    "artist": "유우리",
+                    "group": "ㄷ"
+                },
+                {
+                    "number": 28305,
+                    "title": "뇌장작렬 걸",
+                    "artist": "레루리리(Feat.하츠네 미쿠,GUMI)",
+                    "group": "ㄴ"
+                },
+                {
+                    "number": 68070,
+                    "title": "누군가의 심장이 될 수 있다면",
+                    "artist": "유리이 카논(Feat.GUMI)",
+                    "group": "ㄴ"
+                },
+                {
+                    "number": 28805,
+                    "title": "드라마트루기",
+                    "artist": "Eve",
+                    "group": "ㄷ"
+                },
+                {
+                    "number": 52773,
+                    "title": "레오",
+                    "artist": "유우리",
+                    "group": "ㄹ"
+                },
+                {
+                    "number": 27670,
+                    "title": "로스트 원의 호곡",
+                    "artist": "카가미네 린",
+                    "group": "ㄹ"
+                },
+                {
+                    "number": 27954,
+                    "title": "Make It!",
+                    "artist": "i☆Ris",
+                    "group": "ㅁ"
+                },
+                {
+                    "number": 68078,
+                    "title": "말해줘.",
+                    "artist": "요루시카",
+                    "group": "ㅁ"
+                },
+                {
+                    "number": 68807,
+                    "title": "무희",
+                    "artist": "Vaundy",
+                    "group": "ㅁ"
+                },
+                {
+                    "number": 27906,
+                    "title": "마음탓",
+                    "artist": "쵸쵸P(Feat.GUMI)",
+                    "group": "ㅁ"
+                },
+                {
+                    "number": 28676,
+                    "title": "망상감상대상연맹",
+                    "artist": "DECO*27",
+                    "group": "ㅁ"
+                },
+                {
+                    "number": 68845,
+                    "title": "피날레.",
+                    "artist": "eill",
+                    "group": "ㅍ"
+                },
+                {
+                    "number": 68381,
+                    "title": "밤을 달리다",
+                    "artist": "YOASOBI",
+                    "group": "ㅂ"
+                },
+                {
+                    "number": 27740,
+                    "title": "별무리 비너스",
+                    "artist": "Aimer",
+                    "group": "ㅂ"
+                },
+                {
+                    "number": 52796,
+                    "title": "BOW AND ARROW",
+                    "artist": "요네즈 켄시",
+                    "group": "ㅂ"
+                },
+                {
+                    "number": 68212,
+                    "title": "비와 카푸치노",
+                    "artist": "요루시카",
+                    "group": "ㅂ"
+                },
+                {
+                    "number": 68365,
+                    "title": "봄도둑",
+                    "artist": "요루시카",
+                    "group": "ㅂ"
+                },
+                {
+                    "number": 28700,
+                    "title": "샤를",
+                    "artist": "벌룬(Feat.Flower)",
+                    "group": "ㅅ"
+                },
+                {
+                    "number": 28214,
+                    "title": "실루엣",
+                    "artist": "KANA-BOON",
+                    "group": "ㅅ"
+                },
+                {
+                    "number": 28363,
+                    "title": "심해소녀",
+                    "artist": "유우유(Feat.하츠네 미쿠)",
+                    "group": "ㅅ"
+                },
+                {
+                    "number": 68026,
+                    "title": "꽃내림",
+                    "artist": "n-buna(Feat.하츠네 미쿠)",
+                    "group": "ㄱ"
+                },
+                {
+                    "number": 28993,
+                    "title": "심해의 리틀 크라이",
+                    "artist": "sasakure.UK(Feat.토키 아사코)",
+                    "group": "ㅅ"
+                },
+                {
+                    "number": 68799,
+                    "title": "신시대",
+                    "artist": "Ado",
+                    "group": "ㅅ"
+                },
+                {
+                    "number": 28176,
+                    "title": "아이돌 활동!",
+                    "artist": "STAR☆ANIS",
+                    "group": "ㅇ"
+                },
+                {
+                    "number": 28660,
+                    "title": "Orion",
+                    "artist": "요네즈 켄시",
+                    "group": "ㅇ"
+                },
+                {
+                    "number": 68868,
+                    "title": "역광",
+                    "artist": "Ado",
+                    "group": "ㅇ",
+                    "marks": [
+                        "❤️"
+                    ]
+                },
+                {
+                    "number": 27995,
+                    "title": "이별만이 인생이다",
+                    "artist": "이토 카시타로",
+                    "group": "ㅇ"
+                },
+                {
+                    "number": 52746,
+                    "title": "잊어주세요",
+                    "artist": "요루시카",
+                    "group": "ㅇ"
+                },
+                {
+                    "number": 27803,
+                    "title": "자상무색",
+                    "artist": "네코볼로(Feat.하츠네 미쿠)",
+                    "group": "ㅈ",
+                    "marks": [
+                        "❤️"
+                    ]
+                },
+                {
+                    "number": 25246,
+                    "title": "잔혹한 천사의 테제",
+                    "artist": "타카하시 요코",
+                    "group": "ㅈ"
+                },
+                {
+                    "number": 68398,
+                    "title": "저 꿈을 덧그리며",
+                    "artist": "YOASOBI",
+                    "group": "ㅈ"
+                },
+                {
+                    "number": 28246,
+                    "title": "Hello/How Are You",
+                    "artist": "나노우(Feat.하츠네 미쿠)",
+                    "group": "ㅎ"
+                },
+                {
+                    "number": 28675,
+                    "title": "해피엔드",
+                    "artist": "back number",
+                    "group": "ㅎ",
+                    "marks": []
+                },
+                {
+                    "number": 27762,
+                    "title": "히로인",
+                    "artist": "back number",
+                    "group": "ㅎ"
+                },
+                {
+                    "number": 28109,
+                    "title": "Ray",
+                    "artist": "Bump of Chicken(Feat.하츠네 미쿠)",
+                    "group": "ㄹ",
+                    "marks": []
+                },
+                {
+                    "number": 68086,
+                    "title": "숙명",
+                    "artist": "Official히게dism",
+                    "group": "ㅅ",
+                    "marks": []
+                },
+                {
+                    "number": 27030,
+                    "title": "로미오와 신데렐라",
+                    "artist": "하츠네 미쿠",
+                    "group": "ㄹ",
+                    "marks": []
+                },
+                {
+                    "number": 28318,
+                    "title": "육조 년과 하룻밤 이야기",
+                    "artist": "kemu(Feat.IA)",
+                    "group": "ㅇ",
+                    "marks": []
+                },
+                {
+                    "number": 27239,
+                    "title": "롤링 걸",
+                    "artist": "Wowaka(Feat.하츠네 미쿠)",
+                    "group": "ㄹ",
+                    "marks": []
+                },
+                {
+                    "number": 52528,
+                    "title": "밤의 무희",
+                    "artist": "사카낙션",
+                    "group": "ㅂ",
+                    "marks": []
+                },
+                {
+                    "number": 52402,
+                    "title": "프로포즈",
+                    "artist": "나토리",
+                    "group": "ㅍ",
+                    "marks": [
+                        "😉"
+                    ]
+                },
+                {
+                    "number": 68392,
+                    "title": "취기",
+                    "artist": "와누카",
+                    "group": "ㅊ",
+                    "marks": [
+                        "😉"
+                    ]
+                },
+                {
+                    "number": 28983,
+                    "title": "Flamingo",
+                    "artist": "요네즈 켄시",
+                    "group": "ㅍ",
+                    "marks": [
+                        "😉"
+                    ]
+                },
+                {
+                    "number": 68300,
+                    "title": "감전",
+                    "artist": "요네즈 켄시",
+                    "group": "ㄱ",
+                    "marks": [
+                        "😉"
+                    ]
+                },
+                {
+                    "number": 68601,
+                    "title": "희극",
+                    "artist": "호시노 겐",
+                    "group": "ㅎ",
+                    "marks": [
+                        "😉"
+                    ]
+                },
+                {
+                    "number": 28686,
+                    "title": "LOSER",
+                    "artist": "요네즈 켄시",
+                    "group": "ㄹ",
+                    "marks": [
+                        "😉"
+                    ]
+                },
+                {
+                    "number": 68350,
+                    "title": "회회기담",
+                    "artist": "Eve",
+                    "group": "ㅎ",
+                    "marks": [
+                        "😉"
+                    ]
+                },
+                {
+                    "number": 52479,
+                    "title": "오도루프",
+                    "artist": "프레데릭",
+                    "group": "ㅇ",
+                    "marks": [
+                        "😉"
+                    ]
+                },
+                {
+                    "number": 28591,
+                    "title": "내가 죽으려고 생각한 것은",
+                    "artist": "모르겟음",
+                    "group": "ㄴ",
+                    "marks": []
+                }
+            ]
+        },
+        "pop": {
+            "updated_at": "2026-07-29 21:18",
+            "songs": [
+                {
+                    "number": 88040,
+                    "title": "Golden(KPop Demon Hunters OST)",
+                    "artist": "HUNTR/X",
+                    "group": "ㄱ",
+                    "marks": []
+                },
+                {
+                    "number": 88056,
+                    "title": "Soda Pop(KPop Demon Hunters OST)",
+                    "artist": "Saja Boys",
+                    "group": "ㅅ",
+                    "marks": []
+                },
+                {
+                    "number": 23826,
+                    "title": "Cruel Summer",
+                    "artist": "Taylor Swift",
+                    "group": "ㅋ",
+                    "marks": []
+                }
+            ]
+        },
+        "hiphop": {
+            "updated_at": "2026-07-29 21:18",
+            "songs": [
+                {
+                    "number": 31233,
+                    "title": "외톨이",
+                    "artist": "아웃사이더",
+                    "group": "ㅇ",
+                    "marks": []
+                },
+                {
+                    "number": 35828,
+                    "title": "Officially Missing You",
+                    "artist": "긱스",
+                    "group": "ㅇ",
+                    "marks": []
+                },
+                {
+                    "number": 51864,
+                    "title": "TICK TOCK",
+                    "artist": "김하온,Nosun,Raf Sandou,Marv,정준혁(Feat.지코)(Prod.지코,크러쉬)",
+                    "group": "ㅌ",
+                    "marks": []
+                }
+            ]
+        }
     }
-  }
 }
