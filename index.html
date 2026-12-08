@@ -373,6 +373,12 @@
       'hiphop'
     ];
 
+    const groupOrder = [
+      'ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ',
+      'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ',
+      'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'
+    ];
+
 
     // ==================================
     // 검색어 정리
@@ -393,21 +399,46 @@
 
       const query = normalize(searchInput.value.trim());
 
-      const filtered = songs.filter(song => {
+      const filtered = songs
+        .filter(song => {
 
-        const matchesChannel =
-          selectedChannel === 'all' ||
-          song.channel === selectedChannel;
+          const matchesChannel =
+            selectedChannel === 'all' ||
+            song.channel === selectedChannel;
 
-        const matchesSearch = [
-          song.number,
-          song.title,
-          song.artist
-        ].some(value => normalize(value).includes(query));
+          const matchesSearch = [
+            song.number,
+            song.title,
+            song.artist
+          ].some(value => normalize(value).includes(query));
 
-        return matchesChannel && matchesSearch;
+          return matchesChannel && matchesSearch;
 
-      });
+        })
+        .sort((a, b) => {
+
+          // 1순위: 초성 그룹
+          const aGroup = groupOrder.indexOf(a.group);
+          const bGroup = groupOrder.indexOf(b.group);
+
+          const aOrder = aGroup === -1 ? groupOrder.length : aGroup;
+          const bOrder = bGroup === -1 ? groupOrder.length : bGroup;
+
+          if (aOrder !== bOrder) {
+            return aOrder - bOrder;
+          }
+
+          // 2순위: TJ 번호 오름차순
+          const numberDiff = Number(a.number) - Number(b.number);
+
+          if (numberDiff !== 0) {
+            return numberDiff;
+          }
+
+          // 3순위: 제목순
+          return a.title.localeCompare(b.title, 'ko');
+
+        });
 
 
       // 전체 수록곡
@@ -529,12 +560,11 @@
 
 
           return channel.songs.map(song => ({
-
             number: String(song.number ?? ''),
             title: String(song.title ?? ''),
             artist: String(song.artist ?? ''),
-            channel: channelName
-
+            channel: channelName,
+            group: String(song.group ?? '')
           }));
 
         });
