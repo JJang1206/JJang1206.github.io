@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ko">
 <head>
@@ -5,42 +6,231 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>앙이 뮤직</title>
   <meta name="description" content="앙이 봇 노래 목록">
+
   <style>
-    :root { color-scheme: dark; --bg:#0d111b; --panel:#171e2b; --line:#2a3445; --text:#f4f6fb; --muted:#9aa6ba; --accent:#9b8cff; }
-    * { box-sizing: border-box; }
-    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at top, #242044 0, var(--bg) 48%); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
-    main { width:min(900px,calc(100% - 32px)); margin:0 auto; padding:40px 0 48px; }
-    .topline { color:var(--accent); font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
-    h1 { margin:10px 0 8px; font-size:clamp(32px,6vw,48px); letter-spacing:-.04em; }
-    .sub { margin:0; color:var(--muted); }
-    .rules { margin:24px 0 22px; padding:18px 20px; border:1px solid var(--line); border-radius:16px; background:rgba(23,30,43,.78); }
-    .rules h2 { display:flex; align-items:center; gap:9px; margin:0 0 12px; font-size:16px; letter-spacing:-.02em; }
-    .rules ul { display:grid; gap:8px; margin:0; padding-left:21px; color:var(--muted); font-size:14px; line-height:1.6; }
-    .rules li strong { color:var(--text); font-weight:600; }
-    .stats { display:flex; gap:12px; margin:24px 0 18px; }
-    .stat { background:rgba(23,30,43,.9); border:1px solid var(--line); border-radius:16px; padding:14px 18px; }
-    .stat strong { display:block; font-size:24px; }
-    .stat span { color:var(--muted); font-size:12px; }
-    .search-wrap { position:relative; margin:20px 0 14px; }
-    .search-wrap input { width:100%; border:1px solid var(--line); border-radius:14px; background:var(--panel); color:var(--text); padding:16px 18px 16px 46px; font-size:15px; outline:none; }
-    .search-wrap input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(155,140,255,.14); }
-    .search-icon { position:absolute; left:17px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:18px; line-height:1; pointer-events:none; }
-    .list { overflow:hidden; border:1px solid var(--line); border-radius:16px; background:rgba(23,30,43,.88); }
-    .list-head,.song { display:grid; grid-template-columns:76px 1fr minmax(110px,180px); gap:14px; align-items:center; padding:15px 18px; }
-    .list-head { color:var(--muted); font-size:12px; border-bottom:1px solid var(--line); }
-    .song + .song { border-top:1px solid var(--line); }
-    .number { color:var(--accent); font-variant-numeric:tabular-nums; font-weight:700; }
-    .title { font-weight:650; }
-    .artist { color:var(--muted); font-size:14px; }
-    .empty { padding:34px 18px; text-align:center; color:var(--muted); }
-    footer { margin-top:18px; color:var(--muted); text-align:center; font-size:12px; }
-    @media (max-width:560px) { main { padding-top:28px; } .list-head,.song { grid-template-columns:54px 1fr; gap:10px; padding:14px; } .list-head span:last-child { display:none; } .artist { grid-column:2; margin-top:-8px; } .song { row-gap:8px; } }
+    :root {
+      color-scheme: dark;
+      --bg: #0d111b;
+      --panel: #171e2b;
+      --line: #2a3445;
+      --text: #f4f6fb;
+      --muted: #9aa6ba;
+      --accent: #9b8cff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top, #242044 0, var(--bg) 48%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(900px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 40px 0 48px;
+    }
+
+    .topline {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 8px;
+      font-size: clamp(32px, 6vw, 48px);
+      letter-spacing: -.04em;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .rules {
+      margin: 24px 0 22px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(23, 30, 43, .78);
+    }
+
+    .rules h2 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 12px;
+      font-size: 16px;
+      letter-spacing: -.02em;
+    }
+
+    .rules ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding-left: 21px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .rules li strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      margin: 24px 0 18px;
+    }
+
+    .stat {
+      background: rgba(23, 30, 43, .9);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin: 20px 0 14px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      color: var(--text);
+      padding: 16px 18px 16px 46px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(155, 140, 255, .14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 17px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .list {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(23, 30, 43, .88);
+    }
+
+    .list-head,
+    .song {
+      display: grid;
+      grid-template-columns: 76px 1fr minmax(110px, 180px);
+      gap: 14px;
+      align-items: center;
+      padding: 15px 18px;
+    }
+
+    .list-head {
+      color: var(--muted);
+      font-size: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .song + .song {
+      border-top: 1px solid var(--line);
+    }
+
+    .number {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .title {
+      font-weight: 650;
+    }
+
+    .artist {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .empty {
+      padding: 34px 18px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 18px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 560px) {
+      main {
+        padding-top: 28px;
+      }
+
+      .list-head,
+      .song {
+        grid-template-columns: 54px 1fr;
+        gap: 10px;
+        padding: 14px;
+      }
+
+      .list-head span:last-child {
+        display: none;
+      }
+
+      .artist {
+        grid-column: 2;
+        margin-top: -8px;
+      }
+
+      .song {
+        row-gap: 8px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <main>
+
     <div class="topline">ANGI BOT · SONG LIST</div>
+
     <h1>앙이 뮤직</h1>
+
     <p class="sub">앙이 봇에 등록된 노래를 찾아보세요.</p>
 
     <section class="rules" aria-label="곡 등록 안내">
@@ -52,70 +242,273 @@
     </section>
 
     <section class="stats" aria-label="곡 통계">
-      <div class="stat"><strong id="total">0</strong><span>전체 수록곡</span></div>
-      <div class="stat"><strong id="shown">0</strong><span>검색 결과</span></div>
+      <div class="stat">
+        <strong id="total">0</strong>
+        <span>전체 수록곡</span>
+      </div>
+
+      <div class="stat">
+        <strong id="shown">0</strong>
+        <span>검색 결과</span>
+      </div>
     </section>
 
     <div class="search-wrap">
       <span class="search-icon" aria-hidden="true">⌕</span>
-      <input id="search" type="search" placeholder="곡 번호, 제목, 가수 검색" autocomplete="off" aria-label="곡 검색">
+
+      <input
+        id="search"
+        type="search"
+        placeholder="곡 번호, 제목, 가수 검색"
+        autocomplete="off"
+        aria-label="곡 검색"
+      >
     </div>
 
     <section class="list" aria-label="노래 목록">
-      <div class="list-head"><span>번호</span><span>곡 제목</span><span>가수</span></div>
-      <div id="songs"></div>
+
+      <div class="list-head">
+        <span>번호</span>
+        <span>곡 제목</span>
+        <span>가수</span>
+      </div>
+
+      <div id="songs">
+        <div class="empty">노래 목록을 불러오는 중...</div>
+      </div>
+
     </section>
+
     <footer>앙이 뮤직 · Song list</footer>
+
   </main>
 
   <script>
-    // 아래 예시 곡을 실제 곡 정보로 바꿔서 사용하세요.
-    // 형식: { number: "곡번호", title: "곡 제목", artist: "가수" }
-    // 곡 번호는 앞자리 0이 사라지지 않도록 문자열로 입력하세요. (예: "00001")
-    const songs = [
-      { number: "00001", title: "예시 곡 제목 1", artist: "예시 가수 1" },
-      { number: "00002", title: "예시 곡 제목 2", artist: "예시 가수 2" },
-      { number: "00003", title: "예시 곡 제목 3", artist: "예시 가수 3" }
-    ];
+    // ==================================
+    // 기본 설정
+    // ==================================
 
     const searchInput = document.getElementById('search');
     const songContainer = document.getElementById('songs');
 
+    // GitHub에서 불러온 노래 저장 공간
+    let songs = [];
+
+    // 데이터베이스 장르 순서
+    const channelOrder = [
+      'kpop',
+      'jpop',
+      'pop',
+      'hiphop'
+    ];
+
+
+    // ==================================
+    // 검색어 정리
+    // ==================================
+
+    function normalize(value) {
+      return String(value)
+        .toLocaleLowerCase('ko-KR')
+        .replace(/\s+/gu, '');
+    }
+
+
+    // ==================================
+    // 노래 목록 표시
+    // ==================================
+
     function renderSongs() {
-      // 검색어와 곡 정보의 공백을 모두 무시해 '제목2'와 '제목 2'를 동일하게 검색합니다.
-      const normalize = value => String(value).toLocaleLowerCase('ko-KR').replace(/\s+/gu, '');
+
       const query = normalize(searchInput.value.trim());
-      const filtered = songs.filter(song =>
-        [song.number, song.title, song.artist].some(value =>
-          normalize(value).includes(query)
-        )
-      );
 
-      document.getElementById('total').textContent = songs.length.toLocaleString('ko-KR');
-      document.getElementById('shown').textContent = filtered.length.toLocaleString('ko-KR');
+      const filtered = songs.filter(song => {
 
+        return [
+          song.number,
+          song.title,
+          song.artist
+        ].some(value => normalize(value).includes(query));
+
+      });
+
+
+      // 전체 수록곡
+      document.getElementById('total').textContent =
+        songs.length.toLocaleString('ko-KR');
+
+
+      // 검색 결과
+      document.getElementById('shown').textContent =
+        filtered.length.toLocaleString('ko-KR');
+
+
+      // 검색 결과가 없을 경우
       if (filtered.length === 0) {
-        songContainer.innerHTML = '<div class="empty">검색 결과가 없어요.</div>';
+
+        songContainer.innerHTML =
+          '<div class="empty">검색 결과가 없어요.</div>';
+
         return;
       }
 
+
+      // 노래 목록 생성
       songContainer.innerHTML = filtered.map(song => `
+
         <div class="song">
-          <span class="number">${escapeHtml(song.number)}</span>
-          <span class="title">${escapeHtml(song.title)}</span>
-          <span class="artist">${escapeHtml(song.artist)}</span>
+
+          <span class="number">
+            ${escapeHtml(song.number)}
+          </span>
+
+          <span class="title">
+            ${escapeHtml(song.title)}
+          </span>
+
+          <span class="artist">
+            ${escapeHtml(song.artist)}
+          </span>
+
         </div>
+
       `).join('');
+
     }
+
+
+    // ==================================
+    // HTML 특수문자 처리
+    // ==================================
 
     function escapeHtml(value) {
+
       return String(value).replace(/[&<>"']/g, char => ({
-        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+
       })[char]);
+
     }
 
-    searchInput.addEventListener('input', renderSongs);
-    renderSongs();
+
+    // ==================================
+    // GitHub 데이터 불러오기
+    // ==================================
+
+    async function loadSongs() {
+
+      songContainer.innerHTML =
+        '<div class="empty">노래 목록을 불러오는 중...</div>';
+
+      try {
+
+        // GitHub Pages의 공통 JSON 데이터
+        const response = await fetch(
+          './data/songs.json?t=' + Date.now(),
+          {
+            cache: 'no-store'
+          }
+        );
+
+
+        // 응답 확인
+        if (!response.ok) {
+
+          throw new Error(
+            'HTTP 오류: ' + response.status
+          );
+
+        }
+
+
+        // JSON 변환
+        const database = await response.json();
+
+
+        // 데이터 구조 확인
+        if (!database.channels) {
+
+          throw new Error(
+            '데이터베이스 구조가 올바르지 않습니다.'
+          );
+
+        }
+
+
+        // 장르별 노래 데이터를 하나로 합치기
+        songs = channelOrder.flatMap(channelName => {
+
+          const channel = database.channels[channelName];
+
+
+          if (!channel || !Array.isArray(channel.songs)) {
+            return [];
+          }
+
+
+          return channel.songs.map(song => ({
+
+            number: String(song.number ?? ''),
+            title: String(song.title ?? ''),
+            artist: String(song.artist ?? '')
+
+          }));
+
+        });
+
+
+        // 화면 갱신
+        renderSongs();
+
+
+        console.log(
+          '✅ GitHub 데이터 로딩 성공:',
+          songs.length,
+          '곡'
+        );
+
+
+      } catch (error) {
+
+        console.error(
+          '❌ 노래 데이터 불러오기 실패:',
+          error
+        );
+
+
+        songContainer.innerHTML =
+          '<div class="empty">노래 목록을 불러오지 못했어요.</div>';
+
+        document.getElementById('total').textContent = '0';
+        document.getElementById('shown').textContent = '0';
+
+      }
+
+    }
+
+
+    // ==================================
+    // 검색 이벤트
+    // ==================================
+
+    searchInput.addEventListener(
+      'input',
+      renderSongs
+    );
+
+
+    // ==================================
+    // 홈페이지 시작
+    // ==================================
+
+    loadSongs();
+
   </script>
+
 </body>
 </html>
