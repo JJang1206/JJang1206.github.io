@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>앙이 뮤직</title>
+  <meta name="description" content="앙이 봇 노래 목록">
+  <style>
+    :root { color-scheme: dark; --bg:#0d111b; --panel:#171e2b; --line:#2a3445; --text:#f4f6fb; --muted:#9aa6ba; --accent:#9b8cff; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at top, #242044 0, var(--bg) 48%); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { width:min(900px,calc(100% - 32px)); margin:0 auto; padding:40px 0 48px; }
+    .topline { color:var(--accent); font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:10px 0 8px; font-size:clamp(32px,6vw,48px); letter-spacing:-.04em; }
+    .sub { margin:0; color:var(--muted); }
+    .rules { margin:24px 0 22px; padding:18px 20px; border:1px solid var(--line); border-radius:16px; background:rgba(23,30,43,.78); }
+    .rules h2 { display:flex; align-items:center; gap:9px; margin:0 0 12px; font-size:16px; letter-spacing:-.02em; }
+    .rules ul { display:grid; gap:8px; margin:0; padding-left:21px; color:var(--muted); font-size:14px; line-height:1.6; }
+    .rules li strong { color:var(--text); font-weight:600; }
+    .stats { display:flex; gap:12px; margin:24px 0 18px; }
+    .stat { background:rgba(23,30,43,.9); border:1px solid var(--line); border-radius:16px; padding:14px 18px; }
+    .stat strong { display:block; font-size:24px; }
+    .stat span { color:var(--muted); font-size:12px; }
+    .search-wrap { position:relative; margin:20px 0 14px; }
+    .search-wrap input { width:100%; border:1px solid var(--line); border-radius:14px; background:var(--panel); color:var(--text); padding:16px 18px 16px 46px; font-size:15px; outline:none; }
+    .search-wrap input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(155,140,255,.14); }
+    .search-icon { position:absolute; left:17px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:18px; line-height:1; pointer-events:none; }
+    .list { overflow:hidden; border:1px solid var(--line); border-radius:16px; background:rgba(23,30,43,.88); }
+    .list-head,.song { display:grid; grid-template-columns:76px 1fr minmax(110px,180px); gap:14px; align-items:center; padding:15px 18px; }
+    .list-head { color:var(--muted); font-size:12px; border-bottom:1px solid var(--line); }
+    .song + .song { border-top:1px solid var(--line); }
+    .number { color:var(--accent); font-variant-numeric:tabular-nums; font-weight:700; }
+    .title { font-weight:650; }
+    .artist { color:var(--muted); font-size:14px; }
+    .empty { padding:34px 18px; text-align:center; color:var(--muted); }
+    footer { margin-top:18px; color:var(--muted); text-align:center; font-size:12px; }
+    @media (max-width:560px) { main { padding-top:28px; } .list-head,.song { grid-template-columns:54px 1fr; gap:10px; padding:14px; } .list-head span:last-child { display:none; } .artist { grid-column:2; margin-top:-8px; } .song { row-gap:8px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topline">ANGI BOT · SONG LIST</div>
+    <h1>앙이 뮤직</h1>
+    <p class="sub">앙이 봇에 등록된 노래를 찾아보세요.</p>
+
+    <section class="rules" aria-label="곡 등록 안내">
+      <ul>
+        <li><strong>모든 곡 번호는 TJ 기준입니다.</strong></li>
+        <li><strong>제목과 가수는 영어 또는 한글입니다.</strong></li>
+        <li><strong>양식은 TJ 반주곡 검색에 기반합니다.</strong></li>
+      </ul>
+    </section>
+
+    <section class="stats" aria-label="곡 통계">
+      <div class="stat"><strong id="total">0</strong><span>전체 수록곡</span></div>
+      <div class="stat"><strong id="shown">0</strong><span>검색 결과</span></div>
+    </section>
+
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="search" type="search" placeholder="곡 번호, 제목, 가수 검색" autocomplete="off" aria-label="곡 검색">
+    </div>
+
+    <section class="list" aria-label="노래 목록">
+      <div class="list-head"><span>번호</span><span>곡 제목</span><span>가수</span></div>
+      <div id="songs"></div>
+    </section>
+    <footer>앙이 뮤직 · Song list</footer>
+  </main>
+
+  <script>
+    // 아래 예시 곡을 실제 곡 정보로 바꿔서 사용하세요.
+    // 형식: { number: "곡번호", title: "곡 제목", artist: "가수" }
+    // 곡 번호는 앞자리 0이 사라지지 않도록 문자열로 입력하세요. (예: "00001")
+    const songs = [
+      { number: "00001", title: "예시 곡 제목 1", artist: "예시 가수 1" },
+      { number: "00002", title: "예시 곡 제목 2", artist: "예시 가수 2" },
+      { number: "00003", title: "예시 곡 제목 3", artist: "예시 가수 3" }
+    ];
+
+    const searchInput = document.getElementById('search');
+    const songContainer = document.getElementById('songs');
+
+    function renderSongs() {
+      // 검색어와 곡 정보의 공백을 모두 무시해 '제목2'와 '제목 2'를 동일하게 검색합니다.
+      const normalize = value => String(value).toLocaleLowerCase('ko-KR').replace(/\s+/gu, '');
+      const query = normalize(searchInput.value.trim());
+      const filtered = songs.filter(song =>
+        [song.number, song.title, song.artist].some(value =>
+          normalize(value).includes(query)
+        )
+      );
+
+      document.getElementById('total').textContent = songs.length.toLocaleString('ko-KR');
+      document.getElementById('shown').textContent = filtered.length.toLocaleString('ko-KR');
+
+      if (filtered.length === 0) {
+        songContainer.innerHTML = '<div class="empty">검색 결과가 없어요.</div>';
+        return;
+      }
+
+      songContainer.innerHTML = filtered.map(song => `
+        <div class="song">
+          <span class="number">${escapeHtml(song.number)}</span>
+          <span class="title">${escapeHtml(song.title)}</span>
+          <span class="artist">${escapeHtml(song.artist)}</span>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+      })[char]);
+    }
+
+    searchInput.addEventListener('input', renderSongs);
+    renderSongs();
+  </script>
+</body>
+</html>
