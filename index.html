@@ -80,12 +80,22 @@
       transition: all .2s ease;
     }
 
-    .info-button:hover,
+    /* 안내창이 열려 있을 때 */
     .info-button[aria-expanded="true"] {
       background: var(--accent);
       border-color: var(--accent);
       color: white;
       box-shadow: 0 0 12px rgba(155,140,255,.25);
+    }
+
+    /* 마우스를 사용하는 PC에서만 hover 적용 */
+    @media (hover: hover) and (pointer: fine) {
+      .info-button:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: white;
+        box-shadow: 0 0 12px rgba(155,140,255,.25);
+      }
     }
 
     .info-button:focus-visible {
@@ -728,7 +738,7 @@
       infoPanel.hidden = isExpanded;
 
     });
-    
+
     // ==================================
     // 홈페이지 시작
     // ==================================
