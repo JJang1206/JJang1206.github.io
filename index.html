@@ -220,6 +220,34 @@
       .song {
         row-gap: 8px;
       }
+
+      .genre-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0 14px;
+      }
+
+      .genre-tab {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        color: var(--muted);
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+
+      .genre-tab.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: white;
+      }
+
+      .genre-tab:hover {
+        border-color: var(--accent);
+      }
     }
   </style>
 </head>
@@ -252,6 +280,30 @@
         <span>검색 결과</span>
       </div>
     </section>
+
+    <div class="genre-tabs" id="genreTabs">
+
+      <button class="genre-tab active" data-channel="all">
+        전체
+      </button>
+
+      <button class="genre-tab" data-channel="kpop">
+        K-POP
+      </button>
+
+      <button class="genre-tab" data-channel="jpop">
+        J-POP
+      </button>
+
+      <button class="genre-tab" data-channel="pop">
+        POP
+      </button>
+
+      <button class="genre-tab" data-channel="hiphop">
+        HIPHOP
+      </button>
+
+    </div>
 
     <div class="search-wrap">
       <span class="search-icon" aria-hidden="true">⌕</span>
@@ -293,6 +345,7 @@
 
     // GitHub에서 불러온 노래 저장 공간
     let songs = [];
+    let selectedChannel = 'all';
 
     // 데이터베이스 장르 순서
     const channelOrder = [
@@ -324,11 +377,17 @@
 
       const filtered = songs.filter(song => {
 
-        return [
+        const matchesChannel =
+          selectedChannel === 'all' ||
+          song.channel === selectedChannel;
+
+        const matchesSearch = [
           song.number,
           song.title,
           song.artist
         ].some(value => normalize(value).includes(query));
+
+        return matchesChannel && matchesSearch;
 
       });
 
@@ -455,7 +514,8 @@
 
             number: String(song.number ?? ''),
             title: String(song.title ?? ''),
-            artist: String(song.artist ?? '')
+            artist: String(song.artist ?? ''),
+            channel: channelName
 
           }));
 
@@ -499,6 +559,30 @@
     searchInput.addEventListener(
       'input',
       renderSongs
+    );
+
+    document.getElementById('genreTabs').addEventListener(
+      'click',
+      event => {
+
+        const button = event.target.closest('.genre-tab');
+
+        if (!button) return;
+
+        selectedChannel = button.dataset.channel;
+
+        document.querySelectorAll('.genre-tab').forEach(tab => {
+
+          const active = tab === button;
+
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-pressed', String(active));
+
+        });
+
+        renderSongs();
+
+      }
     );
 
 
