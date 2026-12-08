@@ -1,7 +1,7 @@
 {
     "channels": {
         "kpop": {
-            "updated_at": "2026-12-09 04:05",
+            "updated_at": "2026-12-09 04:12",
             "songs": [
                 {
                     "number": 43291,
@@ -456,6 +456,13 @@
                     "title": "너에게 닿기를",
                     "artist": "10CM​",
                     "group": "ㄴ",
+                    "marks": []
+                },
+                {
+                    "number": 96391,
+                    "title": "​폰서트",
+                    "artist": "10CM​",
+                    "group": "ㅍ",
                     "marks": []
                 }
             ]
