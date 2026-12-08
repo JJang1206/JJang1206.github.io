@@ -7,6 +7,7 @@
   <title>앙이 뮤직</title>
   <meta name="description" content="앙이 봇 노래 목록">
 
+
   <style>
     :root {
       color-scheme: dark;
@@ -142,6 +143,49 @@
       pointer-events: none;
     }
 
+    /* 장르 선택 버튼 */
+    .genre-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 14px;
+    }
+
+    .genre-tab {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+      color: var(--muted);
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        color .2s ease;
+    }
+
+    /* 선택된 장르 */
+    .genre-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* 마우스 올렸을 때 */
+    .genre-tab:hover {
+      border-color: var(--accent);
+    }
+
+    /* 키보드 포커스 */
+    .genre-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
     .list {
       overflow: hidden;
       border: 1px solid var(--line);
@@ -196,6 +240,7 @@
       font-size: 12px;
     }
 
+    /* 모바일 화면 */
     @media (max-width: 560px) {
       main {
         padding-top: 28px;
@@ -220,53 +265,9 @@
       .song {
         row-gap: 8px;
       }
-
-      .genre-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 20px 0 14px;
-      }
-
-      .genre-tab {
-        appearance: none;
-        -webkit-appearance: none;
-        forced-color-adjust: none;
-
-        background-color: #171e2b !important;
-        color: #9aa6ba !important;
-
-        border: 1px solid #2a3445;
-        border-radius: 12px;
-
-        padding: 10px 16px;
-        font-size: 13px;
-        font-weight: 650;
-        cursor: pointer;
-
-        transition:
-          background-color .2s ease,
-          border-color .2s ease,
-          color .2s ease;
-      }
-
-      .genre-tab.active {
-        background-color: #9b8cff !important;
-        border-color: #9b8cff !important;
-        color: #ffffff !important;
-      }
-
-      .genre-tab:hover {
-        border-color: #9b8cff;
-      }
-
-      .genre-tab:focus-visible {
-        outline: 2px solid #9b8cff;
-        outline-offset: 3px;
-      }
-
     }
   </style>
+
 </head>
 
 <body>
