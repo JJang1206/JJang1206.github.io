@@ -1,3 +1,20 @@
 {
-  "songs": []
+  "channels": {
+    "kpop": {
+      "updated_at": null,
+      "songs": []
+    },
+    "jpop": {
+      "updated_at": null,
+      "songs": []
+    },
+    "pop": {
+      "updated_at": null,
+      "songs": []
+    },
+    "hiphop": {
+      "updated_at": null,
+      "songs": []
+    }
+  }
 }
