@@ -1,7 +1,7 @@
 {
     "channels": {
         "kpop": {
-            "updated_at": "2026-12-09 04:12",
+            "updated_at": "2026-12-09 04:13",
             "songs": [
                 {
                     "number": 43291,
@@ -470,6 +470,13 @@
                     "title": "그라데이션",
                     "artist": "10CM",
                     "group": "ㄱ",
+                    "marks": []
+                },
+                {
+                    "number": 33665,
+                    "title": "​사랑은 은하수 다방에서​",
+                    "artist": "10CM​",
+                    "group": "ㅅ",
                     "marks": []
                 }
             ]
