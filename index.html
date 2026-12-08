@@ -51,6 +51,54 @@
       letter-spacing: -.04em;
     }
 
+
+    /* 제목과 정보 버튼 */
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .info-button {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: inline-grid;
+      place-items: center;
+      margin-top: 2px;
+      padding: 0;
+
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--panel);
+      color: var(--accent);
+
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+
+      transition: all .2s ease;
+    }
+
+    .info-button:hover,
+    .info-button[aria-expanded="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+      box-shadow: 0 0 12px rgba(155,140,255,.25);
+    }
+
+    .info-button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* 안내창 닫힘 상태 */
+    .info-panel[hidden] {
+      display: none !important;
+    }
+
+
     .sub {
       margin: 0;
       color: var(--muted);
@@ -275,28 +323,35 @@
 
     <div class="topline">ANGI BOT · SONG LIST</div>
 
-    <h1>앙이 뮤직</h1>
+    <div class="title-row">
+      <h1>앙이 뮤직</h1>
+
+      <button
+        class="info-button"
+        id="infoButton"
+        type="button"
+        aria-label="곡 등록 안내"
+        aria-expanded="false"
+        aria-controls="infoPanel"
+      >
+        i
+      </button>
+    </div>
 
     <p class="sub">앙이 봇에 등록된 노래를 찾아보세요.</p>
 
-    <section class="rules" aria-label="곡 등록 안내">
+    <section
+      class="rules info-panel"
+      id="infoPanel"
+      aria-label="곡 등록 안내"
+      hidden
+    >
+      <h2>곡 등록 안내</h2>
       <ul>
         <li><strong>모든 곡 번호는 TJ 기준입니다.</strong></li>
         <li><strong>제목과 가수는 영어 또는 한글입니다.</strong></li>
         <li><strong>양식은 TJ 반주곡 검색에 기반합니다.</strong></li>
       </ul>
-    </section>
-
-    <section class="stats" aria-label="곡 통계">
-      <div class="stat">
-        <strong id="total">0</strong>
-        <span>전체 수록곡</span>
-      </div>
-
-      <div class="stat">
-        <strong id="shown">0</strong>
-        <span>검색 결과</span>
-      </div>
     </section>
 
     <div class="genre-tabs" id="genreTabs">
