@@ -706,7 +706,29 @@
       }
     );
 
+    // ==================================
+    // 정보 버튼 열기 / 닫기
+    // ==================================
 
+    const infoButton = document.getElementById('infoButton');
+    const infoPanel = document.getElementById('infoPanel');
+
+    infoButton.addEventListener('click', () => {
+
+      const isExpanded =
+        infoButton.getAttribute('aria-expanded') === 'true';
+
+      // 열림 / 닫힘 상태 변경
+      infoButton.setAttribute(
+        'aria-expanded',
+        String(!isExpanded)
+      );
+
+      // 안내창 표시 여부 변경
+      infoPanel.hidden = isExpanded;
+
+    });
+    
     // ==================================
     // 홈페이지 시작
     // ==================================
