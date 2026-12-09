@@ -214,6 +214,18 @@
       display: none;
     }
 
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 0 14px;
+    }
+
+    .filter-tabs > .genre-tabs {
+      margin: 0;
+    }
+    
     .genre-tab {
       appearance: none;
       -webkit-appearance: none;
@@ -386,32 +398,35 @@
     </section>
 
 
+    <div class="filter-tabs">
 
-    <div class="genre-tabs" id="genreTabs">
+      <div class="genre-tabs" id="genreTabs">
 
-      <button class="genre-tab active" data-channel="all">
-        전체
-      </button>
+        <button class="genre-tab active" data-channel="all">
+          전체
+        </button>
 
-      <button class="genre-tab" data-channel="kpop">
-        K-POP
-      </button>
+        <button class="genre-tab" data-channel="kpop">
+          K-POP
+        </button>
 
-      <button class="genre-tab" data-channel="jpop">
-        J-POP
-      </button>
+        <button class="genre-tab" data-channel="jpop">
+          J-POP
+        </button>
 
-      <button class="genre-tab" data-channel="pop">
-        POP
-      </button>
+        <button class="genre-tab" data-channel="pop">
+          POP
+        </button>
 
-      <button class="genre-tab" data-channel="hiphop">
-        HIPHOP
-      </button>
+        <button class="genre-tab" data-channel="hiphop">
+          HIPHOP
+        </button>
 
+      </div>
+
+      <div class="genre-tabs" id="markTabs" aria-label="마커 필터" hidden></div>
     </div>
 
-    <div class="genre-tabs" id="markTabs" aria-label="마커 필터" hidden></div>
 
     <div class="search-wrap">
       <span class="search-icon" aria-hidden="true">⌕</span>
