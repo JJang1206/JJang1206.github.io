@@ -210,6 +210,10 @@
       margin: 20px 0 14px;
     }
 
+    .genre-tabs[hidden] {
+      display: none;
+    }
+
     .genre-tab {
       appearance: none;
       -webkit-appearance: none;
@@ -407,6 +411,8 @@
 
     </div>
 
+    <div class="genre-tabs" id="markTabs" aria-label="마커 필터" hidden></div>
+
     <div class="search-wrap">
       <span class="search-icon" aria-hidden="true">⌕</span>
 
@@ -448,6 +454,9 @@
     // GitHub에서 불러온 노래 저장 공간
     let songs = [];
     let selectedChannel = 'all';
+    let selectedMark = null;
+
+    const markTabs = document.getElementById('markTabs');
 
     // 데이터베이스 장르 순서
     const channelOrder = [
@@ -474,6 +483,40 @@
         .replace(/\s+/gu, '');
     }
 
+    // ==================================
+    // 마커 버튼 생성
+    // ==================================
+
+    function renderMarkTabs() {
+
+      const marks = [...new Set(
+        songs.flatMap(song =>
+          Array.isArray(song.marks) ? song.marks : []
+        )
+      )];
+
+      // 선택한 마커가 더 이상 존재하지 않으면 선택 해제
+      if (selectedMark && !marks.includes(selectedMark)) {
+        selectedMark = null;
+      }
+
+      // 마커가 없으면 버튼 영역 숨기기
+      markTabs.hidden = marks.length === 0;
+
+      markTabs.innerHTML = marks.map(mark => `
+        <button
+          class="genre-tab${selectedMark === mark ? ' active' : ''}"
+          type="button"
+          data-mark="${escapeHtml(mark)}"
+          aria-pressed="${selectedMark === mark}"
+        >
+          ${escapeHtml(mark)}
+        </button>
+      `).join('');
+
+    }
+
+
 
     // ==================================
     // 노래 목록 표시
@@ -496,7 +539,11 @@
             song.artist
           ].some(value => normalize(value).includes(query));
 
-          return matchesChannel && matchesSearch;
+          const matchesMark =
+            !selectedMark ||
+            (Array.isArray(song.marks) && song.marks.includes(selectedMark));
+
+          return matchesChannel && matchesSearch && matchesMark;
 
         })
         .sort((a, b) => {
@@ -648,13 +695,15 @@
             title: String(song.title ?? ''),
             artist: String(song.artist ?? ''),
             channel: channelName,
-            group: String(song.group ?? '')
+            group: String(song.group ?? ''),
+            marks: Array.isArray(song.marks) ? song.marks : []
           }));
 
         });
 
 
         // 화면 갱신
+        renderMarkTabs();
         renderSongs();
 
 
@@ -703,7 +752,7 @@
 
         selectedChannel = button.dataset.channel;
 
-        document.querySelectorAll('.genre-tab').forEach(tab => {
+        document.querySelectorAll('#genreTabs .genre-tab').forEach(tab => {
 
           const active = tab === button;
 
@@ -716,6 +765,28 @@
 
       }
     );
+
+    // ==================================
+    // 마커 버튼 클릭
+    // ==================================
+
+    markTabs.addEventListener('click', event => {
+
+      const button = event.target.closest('[data-mark]');
+
+      if (!button) return;
+
+      // 같은 마커를 다시 누르면 전체 보기
+      selectedMark =
+        selectedMark === button.dataset.mark
+          ? null
+          : button.dataset.mark;
+
+      renderMarkTabs();
+      renderSongs();
+
+    });
+
 
     // ==================================
     // 정보 버튼 열기 / 닫기
