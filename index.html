@@ -223,7 +223,12 @@
     }
 
     .filter-tabs > .genre-tabs {
+      display: contents;
       margin: 0;
+    }
+
+    .filter-tabs > .genre-tabs[hidden] {
+      display: none;
     }
     
     .genre-tab {
